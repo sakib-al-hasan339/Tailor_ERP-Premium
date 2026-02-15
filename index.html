@@ -5844,7 +5844,7 @@
                   <i class="fas fa-trash"></i> Clear All Deliveries
                 </button>
                 <button class="btn danger"
-                  onclick="if(confirm('Are you sure? This will delete EVERYTHING including settings.')) { localStorage.clear(); location.reload(); }">
+                  onclick="factoryReset()">
                   <i class="fas fa-trash-alt"></i> Factory Reset
                 </button>
               </div>
@@ -6152,44 +6152,100 @@
     const $ = q => document.querySelector(q);
     const $$ = q => Array.from(document.querySelectorAll(q));
 
-    // Updated store object to sync with Firestore
+    // ===== Firestore-Primary Storage System =====
+    // In-memory cache for instant synchronous reads (populated from Firestore on startup)
+    const _cache = {};
+    let _firestoreReady = false;
+
     const store = {
+      // Synchronous read: returns from in-memory cache (fast), falls back to localStorage (offline)
       get: (k, d) => {
+        // 1. Check in-memory cache first (populated from Firestore)
+        if (_cache.hasOwnProperty(k)) return _cache[k];
+        // 2. Fallback to localStorage (offline/pre-init)
         const local = localStorage.getItem(k);
         try {
-          return local ? JSON.parse(local) : d;
+          const parsed = local ? JSON.parse(local) : d;
+          _cache[k] = parsed; // populate cache
+          return parsed;
         } catch (e) {
           return local || d;
         }
       },
+
+      // Write: saves to Firestore FIRST (primary), then caches locally
       set: (k, v) => {
-        localStorage.setItem(k, JSON.stringify(v));
-        // Sync to Firestore
+        // 1. Update in-memory cache immediately
+        _cache[k] = v;
+
+        // 2. Write to Firestore (primary storage)
         db.collection("erpData").doc(k).set({ value: v, updatedAt: new Date().toISOString() })
-          .catch(err => console.error("Firebase Sync Error:", err));
+          .then(() => {
+            console.log(`[Store] Firestore write OK: ${k}`);
+          })
+          .catch(err => {
+            console.error(`[Store] Firestore write FAILED for ${k}:`, err);
+            showToast('Cloud save failed. Data saved locally.', 'warning');
+          });
+
+        // 3. Cache in localStorage (best-effort, catches quota errors)
+        try {
+          localStorage.setItem(k, JSON.stringify(v));
+        } catch (e) {
+          console.warn(`[Store] localStorage write failed for ${k} (likely quota exceeded):`, e.message);
+          // Not critical — Firestore is the primary store
+        }
       },
+
+      // Delete: removes from Firestore first, then local
       del: (k) => {
-        localStorage.removeItem(k);
-        db.collection("erpData").doc(k).delete();
+        delete _cache[k];
+        db.collection("erpData").doc(k).delete()
+          .then(() => console.log(`[Store] Firestore delete OK: ${k}`))
+          .catch(err => console.error(`[Store] Firestore delete FAILED for ${k}:`, err));
+        try { localStorage.removeItem(k); } catch (e) { /* ignore */ }
+      },
+
+      // Async read directly from Firestore (for when you need guaranteed fresh data)
+      getAsync: async (k, d) => {
+        try {
+          const doc = await db.collection("erpData").doc(k).get();
+          if (doc.exists && doc.data().value !== undefined) {
+            const val = doc.data().value;
+            _cache[k] = val;
+            try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) { /* ignore */ }
+            return val;
+          }
+          return d;
+        } catch (err) {
+          console.error(`[Store] Firestore async read failed for ${k}:`, err);
+          // Fallback to cache/local
+          return store.get(k, d);
+        }
       }
     };
 
-    // Sync all data from Firestore on startup
+    // ===== Firestore Initialization: Load all data into cache =====
     async function syncFromFirebase() {
       try {
         const querySnapshot = await db.collection("erpData").get();
         querySnapshot.forEach((doc) => {
           const data = doc.data();
           if (data && data.value !== undefined) {
-            localStorage.setItem(doc.id, JSON.stringify(data.value));
+            _cache[doc.id] = data.value;
+            // Also update localStorage as cache (best-effort)
+            try { localStorage.setItem(doc.id, JSON.stringify(data.value)); } catch (e) { /* ignore quota */ }
           }
         });
-        console.log("Initial Firestore Sync Complete");
+        _firestoreReady = true;
+        console.log(`[Store] Firestore sync complete — ${querySnapshot.size} keys loaded`);
         // Re-render the current view to show fresh data
         const activePage = document.querySelector('.page.active')?.id || 'home';
         setPage(activePage);
       } catch (err) {
-        console.error("Firebase Initial Sync Failed:", err);
+        console.error("[Store] Firestore initial sync failed, using local cache:", err);
+        _firestoreReady = false;
+        // App still works from localStorage fallback
       }
     }
 
@@ -9326,7 +9382,7 @@
         sales: store.get('sales', []),
         shopInfo: store.get('shopInfo', {}),
         shopLogo: store.get('shopLogo', ''),
-        tailoringForms: JSON.parse(localStorage.getItem('tailoringForms') || '[]')
+        tailoringForms: store.get('tailoringForms', [])
       };
 
       const dataStr = JSON.stringify(allData);
@@ -9353,7 +9409,7 @@
         sales: store.get('sales', []),
         shopInfo: store.get('shopInfo', {}),
         shopLogo: store.get('shopLogo', ''),
-        tailoringForms: JSON.parse(localStorage.getItem('tailoringForms') || '[]'),
+        tailoringForms: store.get('tailoringForms', []),
         backupDate: new Date().toISOString()
       };
 
@@ -9403,11 +9459,11 @@
           store.set('shopInfo', backupData.shopInfo || {});
           store.set('shopLogo', backupData.shopLogo || '');
           if (backupData.tailoringForms) {
-            localStorage.setItem('tailoringForms', JSON.stringify(backupData.tailoringForms));
+            store.set('tailoringForms', backupData.tailoringForms);
           }
 
           updateBackupStats();
-          showToast('Data restored successfully');
+          showToast('Data restored to cloud successfully');
 
           // Reload current page
           const activePage = $$('.page.active')[0];
@@ -11580,6 +11636,31 @@ ${Object.entries(measurementData.measurements || {}).map(([key, value]) =>
         if (typeof renderStats === 'function') {
           renderStats();
         }
+      }
+    }
+
+    // Factory Reset: clears ALL data from Firestore + localStorage + cache
+    async function factoryReset() {
+      if (!confirm('Are you sure? This will delete EVERYTHING including settings from cloud and local storage. This cannot be undone!')) return;
+      try {
+        showToast('Factory reset in progress...', 'warning');
+        // 1. Delete all documents from Firestore erpData collection
+        const snapshot = await db.collection("erpData").get();
+        const batch = db.batch();
+        snapshot.forEach(doc => batch.delete(doc.ref));
+        await batch.commit();
+        console.log('[Store] Firestore erpData collection cleared');
+        // 2. Clear localStorage and in-memory cache
+        localStorage.clear();
+        Object.keys(_cache).forEach(k => delete _cache[k]);
+        // 3. Reload
+        location.reload();
+      } catch (err) {
+        console.error('[Store] Factory reset error:', err);
+        // Fallback: at least clear local
+        localStorage.clear();
+        Object.keys(_cache).forEach(k => delete _cache[k]);
+        location.reload();
       }
     }
 
