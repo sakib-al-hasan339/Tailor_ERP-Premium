@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailor ERP | Login - Professional Tailoring Management</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Animation Libraries -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #0891b2;
+            --accent: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .heading-font {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Glass Effect */
+        .glass {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark .glass {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.6));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradient 3s ease infinite;
+        }
+
+        @keyframes gradient {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            33% {
+                transform: translateY(-20px) rotate(3deg);
+            }
+
+            66% {
+                transform: translateY(10px) rotate(-3deg);
+            }
+        }
+
+        .float-element {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Particle System */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            animation: particle-float 20s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes particle-float {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+            }
+        }
+
+        /* Morphing Background */
+        .morphing-bg {
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            background-size: 300% 300%;
+            animation: gradientShift 15s ease infinite;
+            filter: blur(100px);
+            opacity: 0.15;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* Grid Pattern Background */
+        .grid-pattern {
+            background-image:
+                linear-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .dark .grid-pattern {
+            background-image:
+                linear-gradient(rgba(99, 102, 241, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.1) 1px, transparent 1px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            width: 60px;
+            height: 30px;
+            background: #e5e7eb;
+            border-radius: 30px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: var(--primary);
+        }
+
+        .toggle-switch.active::after {
+            transform: translateX(30px);
+        }
+
+        /* Form Input Focus Effects */
+        .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Checkbox Styles */
+        .custom-checkbox {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--primary);
+            border-radius: 4px;
+            background: transparent;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .custom-checkbox:checked {
+            background: var(--primary);
+        }
+
+        .custom-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 14px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Gradient Border */
+        .gradient-border {
+            position: relative;
+            border-radius: 1rem;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            background-size: 200% 200%;
+            animation: gradient 3s ease infinite;
+        }
+
+        .gradient-border>div {
+            background: white;
+            border-radius: 0.875rem;
+        }
+
+        .dark .gradient-border>div {
+            background: var(--dark);
+        }
+
+        /* Pulse Animation */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 20px rgba(99, 102, 241, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+            }
+        }
+
+        /* Hover Effects */
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-8px);
+        }
+
+        .hover-glow {
+            transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hover-glow:hover {
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Responsive Container */
+        @media (max-width: 640px) {
+            .container-responsive {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+
+        @media (min-width: 641px) and (max-width: 1024px) {
+            .container-responsive {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .container-responsive {
+                padding-left: 4rem;
+                padding-right: 4rem;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-white transition-colors duration-500 overflow-x-hidden grid-pattern min-h-screen flex flex-col">
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="text-center">
+            <div class="w-20 h-20 mx-auto mb-6 relative">
+                <div class="absolute inset-0 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 animate-spin">
+                </div>
+                <div class="absolute inset-2 rounded-full bg-gray-900 flex items-center justify-center">
+                    <i class="fas fa-cut text-2xl text-white"></i>
+                </div>
+            </div>
+            <h2 class="text-2xl font-bold text-white mb-2">Tailor ERP Pro</h2>
+            <p class="text-gray-400">Loading Secure Login...</p>
+            <div class="w-64 h-1 bg-gray-800 rounded-full mt-6 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-indigo-500 to-cyan-500 loading-animation"></div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes loading {
+            0% {
+                width: 0%;
+            }
+
+            100% {
+                width: 100%;
+            }
+        }
+    </style>
+
+    <!-- Background Elements -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="morphing-bg absolute -top-1/4 -left-1/4 w-1/2 h-1/2 rounded-full"></div>
+        <div class="morphing-bg absolute -bottom-1/4 -right-1/4 w-1/2 h-1/2 rounded-full"></div>
+        <div id="particles-container"></div>
+    </div>
+
+    <!-- Header/Navigation -->
+    <header class="py-4 border-b border-gray-200 dark:border-gray-800">
+        <div class="container-responsive mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center text-white shadow-xl">
+                    <i class="fas fa-cut"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black heading-font text-gradient">TailorERP</h1>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 -mt-1">Professional Login</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="/"
+                    class="text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                    <i class="fas fa-home mr-1"></i> Back to Home
+                </a>
+
+                <button id="themeToggle" title="Toggle theme"
+                    class="w-10 h-10 rounded-full glass flex items-center justify-center hover:scale-110 transition-transform">
+                    <i class="fas fa-moon text-gray-700 dark:text-yellow-300"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content - Login Form -->
+    <main class="flex-1 flex items-center justify-center py-8">
+        <div class="container-responsive mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Side - Branding & Info -->
+                <div class="text-center lg:text-left" data-aos="fade-right">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm font-semibold mb-8">
+                        <span class="relative flex h-2 w-2">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-600 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-600"></span>
+                        </span>
+                        Secure Enterprise Login
+                    </div>
+
+                    <h2 class="text-4xl md:text-5xl font-black heading-font mb-6">
+                        Welcome Back to <br>
+                        <span class="text-gradient">TailorERP</span>
+                    </h2>
+
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-10 max-w-md">
+                        Access your complete tailoring management dashboard. Manage orders, inventory, payments, and
+                        analytics in one secure platform.
+                    </p>
+
+                    <!-- Features List -->
+                    <div class="space-y-6 mb-12">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500/10 to-cyan-500/10 flex items-center justify-center">
+                                <i class="fas fa-shield-alt text-indigo-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Bank-Level Security</h4>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">256-bit encryption & 2FA</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/10 to-green-500/10 flex items-center justify-center">
+                                <i class="fas fa-bolt text-emerald-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Instant Access</h4>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">No delays, login instantly</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/10 to-orange-500/10 flex items-center justify-center">
+                                <i class="fas fa-mobile-alt text-amber-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Multi-Device Sync</h4>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Access from any device</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="text-center p-3 glass rounded-xl">
+                            <div class="text-xl font-black text-indigo-600">5K+</div>
+                            <div class="text-xs text-gray-500">Businesses</div>
+                        </div>
+                        <div class="text-center p-3 glass rounded-xl">
+                            <div class="text-xl font-black text-cyan-600">99.9%</div>
+                            <div class="text-xs text-gray-500">Uptime</div>
+                        </div>
+                        <div class="text-center p-3 glass rounded-xl">
+                            <div class="text-xl font-black text-emerald-600">24/7</div>
+                            <div class="text-xs text-gray-500">Support</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side - Login Form -->
+                <div class="max-w-md mx-auto w-full" data-aos="fade-left">
+                    <div class="gradient-border hover-lift">
+                        <div class="p-8 rounded-[0.875rem] bg-white dark:bg-gray-900">
+                            <!-- Form Header -->
+                            <div class="text-center mb-8">
+                                <div
+                                    class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center text-white text-2xl">
+                                    <i class="fas fa-user-lock"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold">Login to Your Account</h3>
+                                <p class="text-gray-500 dark:text-gray-400 mt-2">Enter your credentials to continue</p>
+                            </div>
+
+                            <!-- Login Form -->
+                            <form id="loginForm" class="space-y-6">
+                                <!-- Email Input -->
+                                <div>
+                                    <label for="email" class="block text-sm font-medium mb-2">Email Address</label>
+                                    <div class="relative">
+                                        <div
+                                            class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <i class="fas fa-envelope text-gray-400"></i>
+                                        </div>
+                                        <input type="email" id="email" name="email"
+                                            class="w-full pl-10 pr-4 py-3 rounded-xl glass border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition form-input"
+                                            placeholder="you@example.com" required>
+                                    </div>
+                                </div>
+
+                                <!-- Password Input -->
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <label for="password" class="block text-sm font-medium">Password</label>
+                                        <a href="#forgot-password"
+                                            class="text-sm text-indigo-600 hover:text-indigo-500 transition-colors">
+                                            Forgot password?
+                                        </a>
+                                    </div>
+                                    <div class="relative">
+                                        <div
+                                            class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <i class="fas fa-lock text-gray-400"></i>
+                                        </div>
+                                        <input type="password" id="password" name="password"
+                                            class="w-full pl-10 pr-10 py-3 rounded-xl glass border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition form-input"
+                                            placeholder="••••••••" required>
+                                        <button type="button" id="togglePassword" title="Toggle password visibility"
+                                            class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                            <i class="fas fa-eye text-gray-400 hover:text-gray-600"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Remember Me & 2FA -->
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="remember" class="custom-checkbox mr-3">
+                                        <label for="remember" class="text-sm">Remember me</label>
+                                    </div>
+
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="twoFactor" class="custom-checkbox mr-3">
+                                        <label for="twoFactor" class="text-sm">Use 2FA</label>
+                                    </div>
+                                </div>
+
+                                <!-- 2FA Code (Initially Hidden) -->
+                                <div id="twoFactorSection" class="hidden">
+                                    <label for="twoFactorCode" class="block text-sm font-medium mb-2">2FA Code</label>
+                                    <div class="relative">
+                                        <div
+                                            class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <i class="fas fa-key text-gray-400"></i>
+                                        </div>
+                                        <input type="text" id="twoFactorCode"
+                                            class="w-full pl-10 pr-4 py-3 rounded-xl glass border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition form-input"
+                                            placeholder="Enter 6-digit code" maxlength="6">
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-2">Check your authenticator app for the code</p>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <button type="submit" title="Login to dashboard"
+                                    class="w-full py-4 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white font-bold rounded-xl hover:shadow-lg hover:shadow-indigo-500/30 transition-all transform hover:-translate-y-1">
+                                    <i class="fas fa-sign-in-alt mr-2"></i> Login to Dashboard
+                                </button>
+
+                                <!-- Divider -->
+                                <div class="relative">
+                                    <div class="absolute inset-0 flex items-center">
+                                        <div class="w-full border-t border-gray-300 dark:border-gray-700"></div>
+                                    </div>
+                                    <div class="relative flex justify-center text-sm">
+                                        <span class="px-4 glass rounded-full">Or continue with</span>
+                                    </div>
+                                </div>
+
+                                <!-- Social Login Buttons -->
+                                <div class="grid grid-cols-2 gap-3">
+                                    <button type="button"
+                                        class="py-3 glass rounded-xl flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                                        <i class="fab fa-google text-red-500 mr-2"></i>
+                                        <span>Google</span>
+                                    </button>
+                                    <button type="button"
+                                        class="py-3 glass rounded-xl flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                                        <i class="fab fa-microsoft text-blue-500 mr-2"></i>
+                                        <span>Microsoft</span>
+                                    </button>
+                                </div>
+
+                                <!-- Demo Login Button -->
+                                <div class="text-center">
+                                    <button type="button" id="demoLogin" title="Try demo account"
+                                        class="text-sm text-indigo-600 hover:text-indigo-500 transition-colors">
+                                        <i class="fas fa-eye mr-1"></i> Try Demo Account
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Sign Up Link -->
+                            <div class="mt-8 text-center">
+                                <p class="text-gray-600 dark:text-gray-400">
+                                    Don't have an account?
+                                    <a href="/signup"
+                                        class="font-semibold text-indigo-600 hover:text-indigo-500 transition-colors">
+                                        Sign up for free
+                                    </a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Badges -->
+                    <div class="mt-6 grid grid-cols-3 gap-4">
+                        <div class="text-center p-3 glass rounded-xl">
+                            <i class="fas fa-shield-alt text-emerald-500 text-lg mb-2"></i>
+                            <p class="text-xs">SSL Secured</p>
+                        </div>
+                        <div class="text-center p-3 glass rounded-xl">
+                            <i class="fas fa-user-secret text-indigo-500 text-lg mb-2"></i>
+                            <p class="text-xs">Privacy First</p>
+                        </div>
+                        <div class="text-center p-3 glass rounded-xl">
+                            <i class="fas fa-server text-cyan-500 text-lg mb-2"></i>
+                            <p class="text-xs">EU Servers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Sign Up Modal (Hidden by default) -->
+    <div id="signupModal"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 opacity-0 invisible transition-all duration-300">
+        <div class="max-w-md w-full">
+            <div class="gradient-border">
+                <div class="p-8 rounded-[0.875rem] bg-white dark:bg-gray-900">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold">Create Account</h3>
+                        <button id="closeSignup" title="Close signup form"
+                            class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <form id="signupForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Full Name</label>
+                            <input type="text" id="regName"
+                                class="w-full px-4 py-3 rounded-xl glass border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                placeholder="John Doe" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email Address</label>
+                            <input type="email" id="regEmail"
+                                class="w-full px-4 py-3 rounded-xl glass border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                placeholder="you@example.com" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Password</label>
+                            <input type="password" id="regPassword"
+                                class="w-full px-4 py-3 rounded-xl glass border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                placeholder="••••••••" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Confirm Password</label>
+                            <input type="password" id="regConfirmPassword"
+                                class="w-full px-4 py-3 rounded-xl glass border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                placeholder="••••••••" required>
+                        </div>
+
+                        <button type="submit" title="Create new account"
+                            class="w-full py-4 bg-gradient-to-r from-secondary to-accent text-white font-bold rounded-xl hover:shadow-lg transition-all transform hover:-translate-y-1">
+                            <i class="fas fa-user-plus mr-2"></i> Create Account
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-gray-200 dark:border-gray-800 mt-auto">
+        <div class="container-responsive mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center text-white">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-black heading-font">TailorERP</h2>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Professional Tailoring Management</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-6 text-sm">
+                    <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-indigo-600 transition-colors">Privacy
+                        Policy</a>
+                    <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-indigo-600 transition-colors">Terms
+                        of Service</a>
+                    <a href="#"
+                        class="text-gray-600 dark:text-gray-400 hover:text-indigo-600 transition-colors">Support</a>
+                    <a href="#"
+                        class="text-gray-600 dark:text-gray-400 hover:text-indigo-600 transition-colors">Contact</a>
+                </div>
+
+                <div class="text-sm text-gray-500 dark:text-gray-400">
+                    © 2023 TailorERP. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 opacity-0 invisible transition-all duration-300">
+        <div class="max-w-md w-full">
+            <div class="gradient-border">
+                <div class="p-8 rounded-[0.875rem] bg-white dark:bg-gray-900">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold">Reset Password</h3>
+                        <button id="closeForgotPassword" title="Close password reset form"
+                            class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <form id="forgotPasswordForm" class="space-y-6">
+                        <div>
+                            <label for="resetEmail" class="block text-sm font-medium mb-2">Email Address</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-envelope text-gray-400"></i>
+                                </div>
+                                <input type="email" id="resetEmail"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl glass border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition form-input"
+                                    placeholder="you@example.com" required>
+                            </div>
+                            <p class="text-sm text-gray-500 mt-2">We'll send a password reset link to your email</p>
+                        </div>
+
+                        <button type="submit" title="Send password reset link"
+                            class="w-full py-4 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white font-bold rounded-xl hover:shadow-lg hover:shadow-indigo-500/30 transition-all">
+                            <i class="fas fa-paper-plane mr-2"></i> Send Reset Link
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Professional Developer Level JavaScript
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize AOS
+            AOS.init({
+                duration: 1000,
+                once: true,
+                offset: 100,
+                disable: 'mobile'
+            });
+
+            // Create Particles
+            function createParticles() {
+                const container = document.getElementById('particles-container');
+                const colors = ['#6366f1', '#0891b2', '#10b981', '#f59e0b'];
+
+                for (let i = 0; i < 20; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+
+                    // Random properties
+                    const size = Math.random() * 80 + 20;
+                    const left = Math.random() * 100;
+                    const delay = Math.random() * 20;
+                    const duration = Math.random() * 10 + 10;
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    particle.style.left = `${left}%`;
+                    particle.style.top = `${100}%`;
+                    particle.style.background = `radial-gradient(circle, ${color} 0%, transparent 70%)`;
+                    particle.style.animationDelay = `${delay}s`;
+                    particle.style.animationDuration = `${duration}s`;
+
+                    container.appendChild(particle);
+                }
+            }
+
+            // Loading Screen
+            const loadingScreen = document.getElementById('loadingScreen');
+            setTimeout(() => {
+                loadingScreen.classList.add('hidden');
+                createParticles();
+                initLoginForm();
+            }, 2000);
+
+            // Theme Toggle
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = themeToggle.querySelector('i');
+
+            themeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+
+                if (document.documentElement.classList.contains('dark')) {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+
+            // Check saved theme
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            }
+
+            // Toggle Password Visibility
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = togglePassword.querySelector('i');
+
+            togglePassword.addEventListener('click', () => {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                toggleIcon.classList.toggle('fa-eye');
+                toggleIcon.classList.toggle('fa-eye-slash');
+            });
+
+            // 2FA Toggle
+            const twoFactorCheckbox = document.getElementById('twoFactor');
+            const twoFactorSection = document.getElementById('twoFactorSection');
+
+            twoFactorCheckbox.addEventListener('change', () => {
+                if (twoFactorCheckbox.checked) {
+                    twoFactorSection.classList.remove('hidden');
+                    twoFactorSection.classList.add('animate__animated', 'animate__fadeIn');
+                } else {
+                    twoFactorSection.classList.add('hidden');
+                }
+            });
+
+            // Handle Registration Modal
+            const signupLink = document.querySelector('a[href="/signup"]');
+            const signupModal = document.getElementById('signupModal');
+            const closeSignup = document.getElementById('closeSignup');
+
+            if (signupLink) {
+                signupLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    signupModal.classList.remove('opacity-0', 'invisible');
+                });
+            }
+
+            if (closeSignup) {
+                closeSignup.addEventListener('click', () => {
+                    signupModal.classList.add('opacity-0', 'invisible');
+                });
+            }
+
+            // Handle Registration Logic
+            const signupForm = document.getElementById('signupForm');
+            signupForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = document.getElementById('regName').value;
+                const email = document.getElementById('regEmail').value;
+                const password = document.getElementById('regPassword').value;
+                const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+                if (password !== confirmPassword) {
+                    alert("Passwords do not match!");
+                    return;
+                }
+
+                // Get existing users
+                let users = JSON.parse(localStorage.getItem('users') || '[]');
+
+                // Check if user exists
+                if (users.find(u => u.email === email)) {
+                    alert("User already exists!");
+                    return;
+                }
+
+                // Create new user (Role: user)
+                const newUser = {
+                    name,
+                    email,
+                    password,
+                    role: 'user',
+                    createdAt: new Date().toISOString()
+                };
+
+                users.push(newUser);
+                localStorage.setItem('users', JSON.stringify(users));
+
+                alert("Account created successfully! Please login.");
+                signupModal.classList.add('opacity-0', 'invisible');
+                signupForm.reset();
+            });
+
+            // Login Form Submission
+            const loginForm = document.getElementById('loginForm');
+            const submitBtn = loginForm.querySelector('button[type="submit"]');
+
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+
+                // Disable form and show loading
+                submitBtn.disabled = true;
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Authenticating...';
+
+                // Simulate network delay
+                await new Promise(resolve => setTimeout(resolve, 1000));
+
+                // Check Admin Credentials
+                if (email === 'admin@tailorerp.com' && password === 'admin123') {
+                    // Set Admin Session
+                    const adminUser = {
+                        name: 'Super Admin',
+                        email: 'admin@tailorerp.com',
+                        role: 'admin'
+                    };
+                    localStorage.setItem('currentUser', JSON.stringify(adminUser));
+
+                    // Success animation
+                    submitBtn.innerHTML = '<i class="fas fa-check mr-2"></i> Admin Login Successful!';
+                    submitBtn.classList.remove('from-indigo-600', 'to-cyan-500');
+                    submitBtn.classList.add('from-emerald-500', 'to-green-500');
+
+                    // Redirect to Admin Dashboard
+                    setTimeout(() => {
+                        window.location.href = 'SUper Admin.html';
+                    }, 1000);
+                    return;
+                }
+
+                // Check User Credentials from LocalStorage
+                let users = JSON.parse(localStorage.getItem('users') || '[]');
+                const user = users.find(u => u.email === email && u.password === password);
+
+                if (user) {
+                    // Set User Session
+                    const sessionUser = {
+                        name: user.name,
+                        email: user.email,
+                        role: 'user'
+                    };
+                    localStorage.setItem('currentUser', JSON.stringify(sessionUser));
+
+                    // Success animation
+                    submitBtn.innerHTML = '<i class="fas fa-check mr-2"></i> Login Successful!';
+                    submitBtn.classList.remove('from-indigo-600', 'to-cyan-500');
+                    submitBtn.classList.add('from-emerald-500', 'to-green-500');
+
+                    // Redirect to User Dashboard
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1000);
+                } else if (email === 'demo@tailorerp.com' && password === 'demo123') {
+                    // Demo Account Logic
+                    const demoUser = {
+                        name: 'Demo User',
+                        email: 'demo@tailorerp.com',
+                        role: 'user'
+                    };
+                    localStorage.setItem('currentUser', JSON.stringify(demoUser));
+
+                    submitBtn.innerHTML = '<i class="fas fa-check mr-2"></i> Demo Login Successful!';
+                    submitBtn.classList.remove('from-indigo-600', 'to-cyan-500');
+                    submitBtn.classList.add('from-emerald-500', 'to-green-500');
+
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1500);
+                } else {
+                    // Error animation
+                    submitBtn.innerHTML = '<i class="fas fa-times mr-2"></i> Invalid Credentials';
+                    submitBtn.classList.remove('from-indigo-600', 'to-cyan-500');
+                    submitBtn.classList.add('from-red-500', 'to-rose-500');
+
+                    // Reset after delay
+                    setTimeout(() => {
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                        submitBtn.classList.add('from-indigo-600', 'to-cyan-500');
+                        submitBtn.classList.remove('from-red-500', 'to-rose-500');
+                    }, 2000);
+                }
+            });
+
+
+            // Demo Login
+            const demoLoginBtn = document.getElementById('demoLogin');
+            demoLoginBtn.addEventListener('click', () => {
+                document.getElementById('email').value = 'demo@tailorerp.com';
+                document.getElementById('password').value = 'demo123';
+                document.getElementById('remember').checked = true;
+
+                // Show success message
+                showNotification('Demo credentials loaded. Click Login to continue.', 'success');
+            });
+
+            // Forgot Password Modal
+            const forgotPasswordLink = document.querySelector('a[href="#forgot-password"]');
+            const forgotPasswordModal = document.getElementById('forgotPasswordModal');
+            const closeForgotPassword = document.getElementById('closeForgotPassword');
+
+            forgotPasswordLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                forgotPasswordModal.classList.remove('opacity-0', 'invisible');
+                forgotPasswordModal.classList.add('opacity-100', 'visible');
+            });
+
+            closeForgotPassword.addEventListener('click', () => {
+                forgotPasswordModal.classList.remove('opacity-100', 'visible');
+                forgotPasswordModal.classList.add('opacity-0', 'invisible');
+            });
+
+            // Close modal when clicking outside
+            forgotPasswordModal.addEventListener('click', (e) => {
+                if (e.target === forgotPasswordModal) {
+                    forgotPasswordModal.classList.remove('opacity-100', 'visible');
+                    forgotPasswordModal.classList.add('opacity-0', 'invisible');
+                }
+            });
+
+            // Forgot Password Form
+            const forgotPasswordForm = document.getElementById('forgotPasswordForm');
+            const resetSubmitBtn = forgotPasswordForm.querySelector('button[type="submit"]');
+
+            forgotPasswordForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const resetEmail = document.getElementById('resetEmail').value;
+
+                // Disable form and show loading
+                resetSubmitBtn.disabled = true;
+                const originalText = resetSubmitBtn.innerHTML;
+                resetSubmitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Sending...';
+
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                // Success animation
+                resetSubmitBtn.innerHTML = '<i class="fas fa-check mr-2"></i> Email Sent!';
+                resetSubmitBtn.classList.remove('from-indigo-600', 'to-cyan-500');
+                resetSubmitBtn.classList.add('from-emerald-500', 'to-green-500');
+
+                // Close modal after delay
+                setTimeout(() => {
+                    forgotPasswordModal.classList.remove('opacity-100', 'visible');
+                    forgotPasswordModal.classList.add('opacity-0', 'invisible');
+
+                    // Reset form
+                    resetSubmitBtn.innerHTML = originalText;
+                    resetSubmitBtn.classList.remove('from-emerald-500', 'to-green-500');
+                    resetSubmitBtn.classList.add('from-indigo-600', 'to-cyan-500');
+                    resetSubmitBtn.disabled = false;
+                    forgotPasswordForm.reset();
+
+                    // Show success notification
+                    showNotification(`Password reset link sent to ${resetEmail}`, 'success');
+                }, 1000);
+            });
+
+            // Initialize login form
+            function initLoginForm() {
+                // Add ripple effect to buttons
+                document.querySelectorAll('button').forEach(button => {
+                    button.addEventListener('click', function (e) {
+                        const ripple = document.createElement('span');
+                        const rect = this.getBoundingClientRect();
+                        const size = Math.max(rect.width, rect.height);
+                        const x = e.clientX - rect.left - size / 2;
+                        const y = e.clientY - rect.top - size / 2;
+
+                        ripple.style.cssText = `
+                            position: absolute;
+                            border-radius: 50%;
+                            background: rgba(255, 255, 255, 0.3);
+                            transform: scale(0);
+                            animation: ripple 0.6s linear;
+                            width: ${size}px;
+                            height: ${size}px;
+                            left: ${x}px;
+                            top: ${y}px;
+                            pointer-events: none;
+                        `;
+
+                        this.style.position = 'relative';
+                        this.style.overflow = 'hidden';
+                        this.appendChild(ripple);
+
+                        setTimeout(() => ripple.remove(), 600);
+                    });
+                });
+
+                // Add CSS for ripple animation
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes ripple {
+                        to {
+                            transform: scale(4);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+
+                // Auto-focus on email input
+                document.getElementById('email').focus();
+            }
+
+            // Notification System
+            function showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                const colors = {
+                    success: 'from-emerald-500 to-green-500',
+                    error: 'from-red-500 to-rose-500',
+                    warning: 'from-amber-500 to-orange-500',
+                    info: 'from-indigo-500 to-cyan-500'
+                };
+
+                notification.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br ${colors[type]} flex items-center justify-center text-white">
+                            <i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'times' : 'info'}"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">${message}</p>
+                        </div>
+                    </div>
+                    <button class="text-gray-400 hover:text-gray-600" title="Close message">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+
+                notification.className = 'glass p-4 rounded-xl flex items-center justify-between mb-3 animate__animated animate__fadeInUp';
+
+                const container = document.createElement('div');
+                container.className = 'fixed top-4 right-4 z-50 max-w-sm w-full';
+                container.appendChild(notification);
+                document.body.appendChild(container);
+
+                // Auto-remove after 5 seconds
+                setTimeout(() => {
+                    container.classList.add('animate__animated', 'animate__fadeOutRight');
+                    setTimeout(() => container.remove(), 300);
+                }, 5000);
+
+                // Close button
+                notification.querySelector('button').addEventListener('click', () => {
+                    container.classList.add('animate__animated', 'animate__fadeOutRight');
+                    setTimeout(() => container.remove(), 300);
+                });
+            }
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                // Ctrl + Enter to submit form
+                if (e.ctrlKey && e.key === 'Enter') {
+                    loginForm.requestSubmit();
+                }
+
+                // Escape to close modal
+                if (e.key === 'Escape' && !forgotPasswordModal.classList.contains('invisible')) {
+                    forgotPasswordModal.classList.remove('opacity-100', 'visible');
+                    forgotPasswordModal.classList.add('opacity-0', 'invisible');
+                }
+
+                // Tab to navigate form
+                if (e.key === 'Tab') {
+                    e.preventDefault();
+                    const inputs = loginForm.querySelectorAll('input, button');
+                    const currentIndex = Array.from(inputs).indexOf(document.activeElement);
+                    const nextIndex = (currentIndex + 1) % inputs.length;
+                    inputs[nextIndex].focus();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
